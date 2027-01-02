@@ -7,7 +7,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
 
-import com.gtnewhorizon.gtnhlib.blockstate.core.BlockState;
+import com.gtnewhorizon.gtnhlib.api.blockstate.BlockState;
 
 import ruiseki.okcore.recipe.IRecipeSerializer;
 import ruiseki.okcore.recipe.IRecipeType;

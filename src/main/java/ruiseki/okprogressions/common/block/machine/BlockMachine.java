@@ -3,23 +3,34 @@ package ruiseki.okprogressions.common.block.machine;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemStack;
+import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
 import com.cleanroommc.modularui.factory.GuiFactories;
-import com.gtnewhorizon.gtnhlib.blockstate.core.BlockState;
+import com.gtnewhorizon.gtnhlib.api.blockstate.BlockState;
+import com.gtnewhorizon.gtnhlib.api.blockstate.BlockStates;
+import com.gtnewhorizon.gtnhlib.api.blockstate.MetaProperty;
+import com.gtnewhorizon.gtnhlib.api.blockstate.PropertyDefinition;
 
 import ruiseki.okcore.block.BlockTile;
-import ruiseki.okcore.block.property.BlockProperty;
-import ruiseki.okcore.block.property.DirectionProperty;
+import ruiseki.okcore.block.IBlockDirection;
 import ruiseki.okcore.datastructure.BlockPos;
 import ruiseki.okcore.helper.DirectionHelpers;
 import ruiseki.okcore.tileentity.TileEntityOK;
 
 public abstract class BlockMachine extends BlockTile {
 
-    @BlockProperty
-    public static final DirectionProperty DIRECTION = DirectionProperty.facing();
+    public static final MetaProperty<ForgeDirection> DIRECTION = MetaProperty.ofEnum(
+        "facing",
+        0b111,
+        ForgeDirection.NORTH,
+        ForgeDirection.EAST,
+        ForgeDirection.SOUTH,
+        ForgeDirection.WEST,
+        ForgeDirection.UP,
+        ForgeDirection.DOWN);
 
     protected boolean isDirection;
 
@@ -34,8 +45,31 @@ public abstract class BlockMachine extends BlockTile {
     public BlockState getStateForPlacement(World world, BlockPos pos, ForgeDirection facing, float hitX, float hitY,
         float hitZ, int meta, EntityLivingBase placer) {
         BlockState state = super.getStateForPlacement(world, pos, facing, hitX, hitY, hitZ, meta, placer);
-        if (isDirection) state.setPropertyValue(DIRECTION, DirectionHelpers.yawToDirection6(placer));
+        if (isDirection) state = state.with(DIRECTION, DirectionHelpers.yawToDirection6(placer));
         return state;
+    }
+
+    @Override
+    public void defineProperties(PropertyDefinition.Builder properties) {
+        super.defineProperties(properties);
+        properties.add(DIRECTION);
+    }
+
+    @Override
+    public void onBlockPlacedBy(World world, int x, int y, int z, EntityLivingBase placer, ItemStack stack) {
+        super.onBlockPlacedBy(world, x, y, z, placer, stack);
+        if (!isDirection) return;
+
+        TileEntity tile = world.getTileEntity(x, y, z);
+        if (tile instanceof IBlockDirection direction) {
+            direction.setDirection(
+                world,
+                x,
+                y,
+                z,
+                BlockStates.getState(world, x, y, z)
+                    .get(DIRECTION));
+        }
     }
 
     @Override

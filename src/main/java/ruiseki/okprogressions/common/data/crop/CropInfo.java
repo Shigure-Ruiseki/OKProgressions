@@ -10,7 +10,7 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
-import com.gtnewhorizon.gtnhlib.blockstate.core.BlockState;
+import com.gtnewhorizon.gtnhlib.api.blockstate.BlockState;
 
 import ruiseki.okcore.datastructure.BlockPos;
 import ruiseki.okcore.recipe.IRecipeSerializer;

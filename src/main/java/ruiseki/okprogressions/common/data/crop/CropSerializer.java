@@ -13,14 +13,14 @@ import org.jetbrains.annotations.Nullable;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import com.gtnewhorizon.gtnhlib.blockstate.core.BlockState;
+import com.gtnewhorizon.gtnhlib.api.blockstate.BlockState;
 
-import ruiseki.okcore.helper.BlockStateHelpers;
 import ruiseki.okcore.helper.GsonHelpers;
 import ruiseki.okcore.network.ExtendedBuffer;
 import ruiseki.okcore.recipe.IRecipeSerializer;
 import ruiseki.okcore.recipe.ingredient.Ingredient;
 import ruiseki.okprogressions.OKProgressions;
+import ruiseki.okprogressions.common.helper.BlockStateJsonHelpers;
 
 public class CropSerializer implements IRecipeSerializer<CropInfo> {
 
@@ -32,7 +32,7 @@ public class CropSerializer implements IRecipeSerializer<CropInfo> {
         final int growthTicks = GsonHelpers.getAsInt(json, "growthTicks");
         final List<HarvestEntry> results = deserializeCropEntries(id, json);
         final int lightLevel = GsonHelpers.getAsInt(json, "lightLevel", -1);
-        final BlockState state = BlockStateHelpers.fromJson(json, "display");
+        final BlockState state = BlockStateJsonHelpers.fromJson(json, "display");
 
         if (growthTicks <= 0) {
             throw new IllegalArgumentException(

@@ -10,20 +10,20 @@ import org.jetbrains.annotations.Nullable;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import com.gtnewhorizon.gtnhlib.blockstate.core.BlockState;
+import com.gtnewhorizon.gtnhlib.api.blockstate.BlockState;
 
-import ruiseki.okcore.helper.BlockStateHelpers;
 import ruiseki.okcore.helper.GsonHelpers;
 import ruiseki.okcore.network.ExtendedBuffer;
 import ruiseki.okcore.recipe.IRecipeSerializer;
 import ruiseki.okcore.recipe.ingredient.Ingredient;
+import ruiseki.okprogressions.common.helper.BlockStateJsonHelpers;
 
 public class SoilSerializer implements IRecipeSerializer<SoilInfo> {
 
     @Override
     public SoilInfo fromJson(ResourceLocation id, JsonObject json) {
         final Ingredient input = Ingredient.fromJson(json.getAsJsonObject("input"));
-        final BlockState renderState = BlockStateHelpers.fromJson(json, "display");
+        final BlockState renderState = BlockStateJsonHelpers.fromJson(json, "display");
         final float growthModifier = GsonHelpers.getAsFloat(json, "growthModifier");
         final Set<String> categories = deserializeCategories(json);
         final int lightLevel = GsonHelpers.getAsInt(json, "lightLevel", -1);
