@@ -10,6 +10,21 @@ public class SoilSerializerConfig extends RecipeConfig<SoilInfo> {
      */
     public static SoilSerializerConfig _instance;
 
+    @Override
+    public boolean equals(Object object) {
+        if (this == object) return true;
+        if (object == null || this.getClass() != object.getClass()) return false;
+        return this.getNamedId()
+            .equals(((SoilSerializerConfig) object).getNamedId());
+    }
+
+    @Override
+    public int hashCode() {
+        return 31 * this.getClass()
+            .hashCode() + this.getNamedId()
+                .hashCode();
+    }
+
     public SoilSerializerConfig() {
         super(OKProgressions._instance, true, "soil", null, config -> new SoilSerializer());
     }
