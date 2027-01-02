@@ -71,7 +71,7 @@ public class TEBlockUser extends TEMachineInventory {
 
                 TEMachine.tryEquipItem(this.inventory.getStackInSlot(0), this.fakePlayer);
 
-                BlockPos start = getPos().offset(this.direction);
+                BlockPos start = getPos().offset(this.getDirection());
                 if (this.targetPos == null || !this.targetPos.equals(start)) {
                     this.targetPos = start;
                 }
@@ -80,13 +80,13 @@ public class TEBlockUser extends TEMachineInventory {
                     if (interactWithEntity) {
                         TEMachine.leftClickEntity(this.fakePlayer, this.worldObj, this.targetPos);
                     } else {
-                        TEMachine.leftClickBlock(this.fakePlayer, this.worldObj, this.targetPos, this.direction);
+                        TEMachine.leftClickBlock(this.fakePlayer, this.worldObj, this.targetPos, this.getDirection());
                     }
                 } else {
                     if (interactWithEntity) {
                         TEMachine.rightClickEntity(this.fakePlayer, this.worldObj, this.targetPos);
                     } else {
-                        TEMachine.rightClickBlock(this.fakePlayer, this.worldObj, this.targetPos, this.direction);
+                        TEMachine.rightClickBlock(this.fakePlayer, this.worldObj, this.targetPos, this.getDirection());
                     }
                 }
 

@@ -55,7 +55,7 @@ public class TEBlockMiner extends TEMachineInventory {
 
         tryEquipItem();
 
-        BlockPos start = getPos().offset(this.direction);
+        BlockPos start = getPos().offset(this.getDirection());
         if (this.targetPos == null || !this.targetPos.equals(start)) {
             this.targetPos = start;
         }
