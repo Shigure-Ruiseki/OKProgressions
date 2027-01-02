@@ -25,6 +25,7 @@ import com.cleanroommc.modularui.screen.ModularScreen;
 import com.cleanroommc.modularui.screen.UISettings;
 import com.cleanroommc.modularui.value.sync.PanelSyncManager;
 import com.google.common.collect.Multimap;
+import com.gtnewhorizon.gtnhlib.api.blockstate.BlockStates;
 
 import lombok.experimental.Delegate;
 import ruiseki.okcore.block.IBlockDirection;
@@ -42,9 +43,6 @@ import ruiseki.okprogressions.Reference;
 public class TEMachine extends TileEntityOK
     implements IBlockDirection, IRedstoneMode, TileEntityOK.ITickingTile, IGuiHolder<PosGuiData> {
 
-    @NBTPersist
-    protected ForgeDirection direction = ForgeDirection.NORTH;
-
     @Delegate
     @SuppressWarnings("all")
     protected final ITickingTile tickingTileComponent = new TickingTileComponent(this);
@@ -61,19 +59,16 @@ public class TEMachine extends TileEntityOK
 
     @Override
     public ForgeDirection getDirection(IBlockAccess world, int x, int y, int z) {
-        return direction;
+        return BlockStates.getValue(world, x, y, z, BlockMachine.DIRECTION);
     }
 
     @Override
     public void setDirection(World world, int x, int y, int z, ForgeDirection direction) {
-        this.direction = direction;
-        this.markDirty();
-        this.onSendUpdate();
-
+        BlockStates.setValue(world, x, y, z, BlockMachine.DIRECTION, direction, 3);
     }
 
     public ForgeDirection getDirection() {
-        return direction;
+        return this.getDirection(this.worldObj, this.xCoord, this.yCoord, this.zCoord);
     }
 
     public boolean isRunning() {
@@ -380,7 +375,7 @@ public class TEMachine extends TileEntityOK
                 .getY(),
             this.getPos()
                 .getZ()); // seems to help interact() mob drops like milk
-        EntityHelpers.setEntityFacing(fakePlayer, this.direction);
+        EntityHelpers.setEntityFacing(fakePlayer, this.getDirection());
         return fp;
     }
 

@@ -13,7 +13,7 @@ import net.minecraft.util.IIcon;
 
 import org.lwjgl.opengl.GL11;
 
-import com.gtnewhorizon.gtnhlib.blockstate.core.BlockState;
+import com.gtnewhorizon.gtnhlib.api.blockstate.BlockState;
 import com.gtnewhorizon.gtnhlib.client.renderer.TessellatorManager;
 
 import cpw.mods.fml.relauncher.Side;
@@ -84,7 +84,7 @@ public class BotanyPotTESR extends TileEntitySpecialRenderer {
         if (block instanceof BlockLiquid) {
             GL11.glPushMatrix();
 
-            IIcon icon = block.getIcon(0, stack.getBlockMeta(0));
+            IIcon icon = block.getIcon(0, stack.getMetadata());
             if (icon != null) {
                 Tessellator tessellator = TessellatorManager.get();
 
@@ -107,7 +107,7 @@ public class BotanyPotTESR extends TileEntitySpecialRenderer {
             GL11.glPopMatrix();
         } else {
             GL11.glPushMatrix();
-            this.renderBlocks.renderBlockAsItem(block, stack.getBlockMeta(0), 1.0f);
+            this.renderBlocks.renderBlockAsItem(block, stack.getMetadata(), 1.0f);
             GL11.glPopMatrix();
         }
     }

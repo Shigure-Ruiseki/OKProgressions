@@ -7,19 +7,18 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
 import com.cleanroommc.modularui.factory.GuiFactories;
-import com.gtnewhorizon.gtnhlib.blockstate.core.BlockState;
+import com.gtnewhorizon.gtnhlib.api.blockstate.BlockState;
+import com.gtnewhorizon.gtnhlib.api.blockstate.PropertyDefinition;
+import com.gtnewhorizon.gtnhlib.api.blockstate.SavedProperty;
 
 import ruiseki.okcore.block.BlockTile;
-import ruiseki.okcore.block.property.BlockProperty;
-import ruiseki.okcore.block.property.DirectionProperty;
 import ruiseki.okcore.datastructure.BlockPos;
 import ruiseki.okcore.helper.DirectionHelpers;
 import ruiseki.okcore.tileentity.TileEntityOK;
 
 public abstract class BlockMachine extends BlockTile {
 
-    @BlockProperty
-    public static final DirectionProperty DIRECTION = DirectionProperty.facing();
+    public static final SavedProperty<ForgeDirection> DIRECTION = SavedProperty.ofEnum("facing", ForgeDirection.NORTH);
 
     protected boolean isDirection;
 
@@ -34,8 +33,14 @@ public abstract class BlockMachine extends BlockTile {
     public BlockState getStateForPlacement(World world, BlockPos pos, ForgeDirection facing, float hitX, float hitY,
         float hitZ, int meta, EntityLivingBase placer) {
         BlockState state = super.getStateForPlacement(world, pos, facing, hitX, hitY, hitZ, meta, placer);
-        if (isDirection) state.setPropertyValue(DIRECTION, DirectionHelpers.yawToDirection6(placer));
+        if (isDirection) state = state.with(DIRECTION, DirectionHelpers.yawToDirection6(placer));
         return state;
+    }
+
+    @Override
+    public void defineProperties(PropertyDefinition.Builder properties) {
+        super.defineProperties(properties);
+        properties.add(DIRECTION);
     }
 
     @Override

@@ -17,11 +17,11 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.oredict.OreDictionary;
 
-import com.gtnewhorizon.gtnhlib.blockstate.core.BlockState;
+import com.gtnewhorizon.gtnhlib.api.blockstate.BlockState;
+import com.gtnewhorizon.gtnhlib.api.blockstate.BlockStates;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import ruiseki.okcore.event.recipes.RecipesRegisterEvent;
-import ruiseki.okcore.helper.BlockStateHelpers;
 import ruiseki.okcore.recipe.ingredient.Ingredient;
 import ruiseki.okprogressions.common.data.crop.CropInfo;
 import ruiseki.okprogressions.common.data.crop.HarvestEntry;
@@ -155,7 +155,7 @@ public class OreDictCropLoader {
                 if (seedCropBlockField != null) {
                     Block cropBlock = (Block) seedCropBlockField.get(item);
                     if (cropBlock != null && cropBlock != net.minecraft.init.Blocks.air) {
-                        return BlockStateHelpers.getState(cropBlock, 7);
+                        return BlockStates.getState(cropBlock, 7);
                     }
                 }
             } catch (Exception ignored) {}
@@ -163,7 +163,7 @@ public class OreDictCropLoader {
 
         Block block = Block.getBlockFromItem(item);
         if (block != null && block != net.minecraft.init.Blocks.air) {
-            return BlockStateHelpers.getState(block, seed.getItemDamage());
+            return BlockStates.getState(block, seed.getItemDamage());
         }
 
         return null;
